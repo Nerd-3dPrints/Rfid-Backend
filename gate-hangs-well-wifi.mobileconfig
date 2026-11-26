@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>AutoJoin</key>
+            <true/>
+            <key>CaptiveBypass</key>
+            <false/>
+            <key>DisableAssociationMACRandomization</key>
+            <false/>
+            <key>EncryptionType</key>
+            <string>WPA2</string>
+            <key>HIDDEN_NETWORK</key>
+            <false/>
+            <key>IsHotspot</key>
+            <false/>
+            <key>Password</key>
+            <string>WelcomeToTheGate27!</string>
+            <key>PayloadDescription</key>
+            <string>Configures Wi-Fi settings for The Gate Hangs Well Guest Network</string>
+            <key>PayloadDisplayName</key>
+            <string>Wi-Fi (GateHangsWell_Guest)</string>
+            <key>PayloadIdentifier</key>
+            <string>com.gatehangswell.wifi.payload</string>
+            <key>PayloadType</key>
+            <string>com.apple.wifi.managed</string>
+            <key>PayloadUUID</key>
+            <string>36C56624-7D5F-4AA9-9A2D-08C990DB984E</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>ProxyType</key>
+            <string>None</string>
+            <key>SSID_STR</key>
+            <string>GateHangsWell_Guest</string>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>Tap to connect to The Gate Hangs Well Guest Wi-Fi</string>
+    <key>PayloadDisplayName</key>
+    <string>The Gate Hangs Well Wi-Fi</string>
+    <key>PayloadIdentifier</key>
+    <string>com.gatehangswell.wifi.profile</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>B3732FB9-434B-4D65-AF52-581E8D9C912D</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>
