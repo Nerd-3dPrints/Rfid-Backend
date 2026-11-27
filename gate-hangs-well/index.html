@@ -28,10 +28,8 @@
     }
     .logo {
       max-width: 190px;
-      max-height: 130px;
-      width: auto;
       height: auto;
-      margin: 0 auto 14px auto;
+      margin: 0 auto 10px auto;
       display: block;
     }
     h1 { font-size: 1.45rem; margin-bottom: 6px; color: #ffffff; }
@@ -68,61 +66,69 @@
       background: #141619;
       border: 1px solid #2e323b;
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-top: 12px;
+      padding: 14px;
+      margin-top: 14px;
       text-align: left;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: #d4d4d8;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .ios-steps-title {
       font-weight: 600;
-      color: #fbbf24;
+      color: #ffffff;
       margin-bottom: 6px;
-      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .ios-steps ol {
-      padding-left: 18px;
+    .ios-steps ol { padding-left: 18px; }
+    .ios-steps li { margin-bottom: 4px; }
+    .links {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #2e323b;
+      text-align: left;
     }
-    .ios-steps li {
-      margin-bottom: 4px;
-    }
-    .ios-steps li:last-child {
-      margin-bottom: 0;
-    }
-    .note { font-size: 0.8rem; color: #a1a1aa; margin-top: 8px; line-height: 1.4; }
-    .links { margin-top: 22px; padding-top: 18px; border-top: 1px solid #2e323b; }
-    .links a {
-      display: block;
-      color: #d4d4d8;
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f4f4f5;
       text-decoration: none;
-      padding: 11px;
-      font-size: 0.92rem;
-      border-radius: 8px;
-      background: #252930;
-      margin-bottom: 8px;
+      padding: 12px 10px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      transition: background 0.2s;
     }
-    .links a:last-child { margin-bottom: 0; }
-    .links a:hover { background: #2f343d; }
-    .hidden { display: none; }
+    .link-item:hover { background: #2b3038; }
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .link-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chevron { color: #71717a; font-size: 1.1rem; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="card">
-    <img src="logo.png" alt="The Gate Hangs Well" class="logo" onerror="this.style.display='none'; document.getElementById('fallback-title').classList.remove('hidden');">
+    <img src="logo.png" alt="The Gate Hangs Well Syston" class="logo" onerror="this.style.display='none'; document.getElementById('fallback-title').classList.remove('hidden');">
     <h1 id="fallback-title" class="hidden">The Gate Hangs Well</h1>
     <p class="subtitle">Free Guest Wi-Fi &amp; Table Links</p>
 
-    <!-- Apple Primary Action -->
-    <div id="ios-actions">
-      <a href="join.mobileconfig" class="btn btn-primary">Connect iPhone / iPad</a>
-      <button class="btn btn-secondary" onclick="copyPassword(this)">Copy Wi-Fi Password</button>
-    </div>
+    <!-- iPhone / iPad Primary Action -->
+    <a href="join.mobileconfig" id="ios-btn" class="btn btn-primary">Connect iPhone / iPad</a>
 
     <!-- Android Primary Action -->
-    <div id="android-actions" class="hidden">
-      <button class="btn btn-primary" onclick="connectAndroid(this)">Copy Password &amp; Open Wi-Fi</button>
-    </div>
+    <button id="android-btn" class="btn btn-primary hidden" onclick="androidConnect()">Copy Password &amp; Open Wi-Fi</button>
 
     <div class="credentials">
       <div class="cred-row">
@@ -135,53 +141,93 @@
       </div>
     </div>
 
-    <div id="ios-note" class="ios-steps">
-      <div class="ios-steps-title">How to install the iPhone Wi-Fi profile:</div>
+    <!-- Universal Copy Fallback -->
+    <button class="btn btn-secondary" id="copy-btn" onclick="copyPassword()">Copy Wi-Fi Password</button>
+
+    <!-- Step-by-Step iOS Instructions -->
+    <div id="ios-instructions" class="ios-steps">
+      <div class="ios-steps-title">How to install:</div>
       <ol>
-        <li>Tap <strong>Connect iPhone / iPad</strong> above and tap <strong>Allow</strong> on the pop-up.</li>
-        <li>Open your iPhone <strong>Settings</strong> app.</li>
-        <li>Tap <strong>Profile Downloaded</strong> near the top (or go to <strong>General &rarr; VPN &amp; Device Management</strong>).</li>
-        <li>Tap <strong>Install</strong> in the top-right corner, enter your passcode, and tap <strong>Install</strong> again to join automatically.</li>
+        <li>Tap <strong>Connect iPhone / iPad</strong> above and tap <strong>Allow</strong>.</li>
+        <li>Open your iPhone <strong>Settings</strong> app and tap <strong>Profile Downloaded</strong> near the top (or go to <em>General &rarr; VPN &amp; Device Management</em>).</li>
+        <li>Tap <strong>Install</strong> in the top-right corner to join automatically.</li>
       </ol>
     </div>
 
-    <p id="android-note" class="note hidden">
-      Tap the button above to copy the password, then select <strong>GateHangsWell_Guest</strong> and paste.
-    </p>
-
+    <!-- Establishment Links with Icons -->
     <div class="links">
-      <a href="https://www.facebook.com/share/p/1FLVeT99cC/" target="_blank" rel="noopener">Food &amp; Drinks Menu</a>
-      <a href="https://www.facebook.com/TGHWSyston/" target="_blank" rel="noopener">Follow Us on Facebook</a>
-      <a href="https://www.google.com/search?q=The+Gate+Hangs+Well+Syston+reviews" target="_blank" rel="noopener">Leave a Google Review</a>
+      <a href="https://www.facebook.com/share/p/1FLVeT99cC/" target="_blank" rel="noopener" class="link-item">
+        <span class="link-left">
+          <span class="link-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+              <path d="M7 2v20"/>
+              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+          </span>
+          <span>Food &amp; Drinks Menu</span>
+        </span>
+        <span class="chevron">&rsaquo;</span>
+      </a>
+
+      <a href="https://www.facebook.com/TGHWSyston/" target="_blank" rel="noopener" class="link-item">
+        <span class="link-left">
+          <span class="link-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+              <path d="M15.12 12.6l.44-2.88h-2.76V7.85c0-.79.39-1.56 1.63-1.56h1.26V3.84S14.55 3.64 13.45 3.64c-2.29 0-3.79 1.39-3.79 3.9v2.18H7.12v2.88h2.54v6.96h3.14V12.6h2.32z" fill="#ffffff"/>
+            </svg>
+          </span>
+          <span>Follow Us on Facebook</span>
+        </span>
+        <span class="chevron">&rsaquo;</span>
+      </a>
+
+      <a href="https://www.google.com/search?q=The+Gate+Hangs+Well+Syston+reviews" target="_blank" rel="noopener" class="link-item">
+        <span class="link-left">
+          <span class="link-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+          </span>
+          <span>Leave a Google Review</span>
+        </span>
+        <span class="chevron">&rsaquo;</span>
+      </a>
     </div>
   </div>
 
   <script>
-    const isAndroid = /Android/i.test(navigator.userAgent);
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    const isAndroid = /android/i.test(ua);
+    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+
     if (isAndroid) {
-      document.getElementById("ios-actions").classList.add("hidden");
-      document.getElementById("ios-note").classList.add("hidden");
-      document.getElementById("android-actions").classList.remove("hidden");
-      document.getElementById("android-note").classList.remove("hidden");
+      document.getElementById("ios-btn").classList.add("hidden");
+      document.getElementById("ios-instructions").classList.add("hidden");
+      document.getElementById("android-btn").classList.remove("hidden");
     }
 
-    function copyPassword(btn) {
+    function copyPassword() {
       const password = document.getElementById("wifi-pass").innerText;
       navigator.clipboard.writeText(password).then(() => {
-        const original = btn.innerText;
+        const btn = document.getElementById("copy-btn");
         btn.innerText = "Password Copied!";
-        setTimeout(() => { btn.innerText = original; }, 2500);
+        setTimeout(() => { btn.innerText = "Copy Wi-Fi Password"; }, 2500);
       });
     }
 
-    function connectAndroid(btn) {
+    function androidConnect() {
       const password = document.getElementById("wifi-pass").innerText;
       navigator.clipboard.writeText(password).catch(() => {});
+      const btn = document.getElementById("android-btn");
       btn.innerText = "Password Copied! Opening Wi-Fi...";
       setTimeout(() => {
         window.location.href = "intent:#Intent;action=android.settings.WIFI_SETTINGS;end";
-        btn.innerText = "Copy Password & Open Wi-Fi";
-      }, 600);
+      }, 450);
     }
   </script>
 </body>
