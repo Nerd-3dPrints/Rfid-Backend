@@ -28,6 +28,8 @@
     }
     .logo {
       max-width: 190px;
+      max-height: 130px;
+      width: auto;
       height: auto;
       margin: 0 auto 14px auto;
       display: block;
@@ -62,40 +64,65 @@
     .cred-row:last-child { margin-bottom: 0; }
     .label { color: #a1a1aa; }
     .value { font-family: monospace; font-size: 0.95rem; color: #fbbf24; }
+    .ios-steps {
+      background: #141619;
+      border: 1px solid #2e323b;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      text-align: left;
+      font-size: 0.82rem;
+      color: #d4d4d8;
+      line-height: 1.45;
+    }
+    .ios-steps-title {
+      font-weight: 600;
+      color: #fbbf24;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+    }
+    .ios-steps ol {
+      padding-left: 18px;
+    }
+    .ios-steps li {
+      margin-bottom: 4px;
+    }
+    .ios-steps li:last-child {
+      margin-bottom: 0;
+    }
+    .note { font-size: 0.8rem; color: #a1a1aa; margin-top: 8px; line-height: 1.4; }
     .links { margin-top: 22px; padding-top: 18px; border-top: 1px solid #2e323b; }
     .links a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #e4e4e7;
-      background: #252930;
-      border: 1px solid #323741;
+      display: block;
+      color: #d4d4d8;
       text-decoration: none;
-      padding: 12px 16px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      transition: background 0.2s;
+      padding: 11px;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      background: #252930;
+      margin-bottom: 8px;
     }
     .links a:last-child { margin-bottom: 0; }
     .links a:hover { background: #2f343d; }
-    .arrow { color: #a1a1aa; font-size: 1.1rem; }
-    .note { font-size: 0.78rem; color: #71717a; margin-top: 8px; line-height: 1.4; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="card">
-    <img src="logo.png" alt="The Gate Hangs Well Syston" class="logo" onerror="this.style.display='none'; document.getElementById('fallback-title').style.display='block';">
-    <h1 id="fallback-title" style="display:none;">The Gate Hangs Well</h1>
+    <img src="logo.png" alt="The Gate Hangs Well" class="logo" onerror="this.style.display='none'; document.getElementById('fallback-title').classList.remove('hidden');">
+    <h1 id="fallback-title" class="hidden">The Gate Hangs Well</h1>
     <p class="subtitle">Free Guest Wi-Fi &amp; Table Links</p>
 
-    <!-- iPhone / iPad Primary Button -->
-    <a href="join.mobileconfig" id="ios-btn" class="btn btn-primary">Connect iPhone / iPad</a>
+    <!-- Apple Primary Action -->
+    <div id="ios-actions">
+      <a href="join.mobileconfig" class="btn btn-primary">Connect iPhone / iPad</a>
+      <button class="btn btn-secondary" onclick="copyPassword(this)">Copy Wi-Fi Password</button>
+    </div>
 
-    <!-- Android Primary Button -->
-    <button id="android-btn" class="btn btn-primary hidden" onclick="connectAndroid()">Copy Password &amp; Open Wi-Fi</button>
+    <!-- Android Primary Action -->
+    <div id="android-actions" class="hidden">
+      <button class="btn btn-primary" onclick="connectAndroid(this)">Copy Password &amp; Open Wi-Fi</button>
+    </div>
 
     <div class="credentials">
       <div class="cred-row">
@@ -108,50 +135,53 @@
       </div>
     </div>
 
-    <!-- Universal Copy Password Button -->
-    <button class="btn btn-secondary" id="copy-btn" onclick="copyPassword()">Copy Wi-Fi Password</button>
+    <div id="ios-note" class="ios-steps">
+      <div class="ios-steps-title">How to install the iPhone Wi-Fi profile:</div>
+      <ol>
+        <li>Tap <strong>Connect iPhone / iPad</strong> above and tap <strong>Allow</strong> on the pop-up.</li>
+        <li>Open your iPhone <strong>Settings</strong> app.</li>
+        <li>Tap <strong>Profile Downloaded</strong> near the top (or go to <strong>General &rarr; VPN &amp; Device Management</strong>).</li>
+        <li>Tap <strong>Install</strong> in the top-right corner, enter your passcode, and tap <strong>Install</strong> again to join automatically.</li>
+      </ol>
+    </div>
 
-    <p class="note" id="ios-note">
-      iPhone users: Tap <strong>Connect iPhone</strong>, tap Allow, then open <strong>Settings &rarr; Profile Downloaded</strong> to finish joining.
-    </p>
-    <p class="note hidden" id="android-note">
-      Tap the orange button above to copy the password and jump straight to your Wi-Fi settings.
+    <p id="android-note" class="note hidden">
+      Tap the button above to copy the password, then select <strong>GateHangsWell_Guest</strong> and paste.
     </p>
 
-    <!-- Pub Links -->
     <div class="links">
-      <a href="#"><span>Food &amp; Drinks Menu</span><span class="arrow">&rsaquo;</span></a>
-      <a href="https://www.facebook.com/TGHWSyston/" target="_blank" rel="noopener"><span>Follow Us on Facebook</span><span class="arrow">&rsaquo;</span></a>
-      <a href="https://www.google.com/search?q=The+Gate+Hangs+Well+Syston+reviews" target="_blank" rel="noopener"><span>Leave a Google Review</span><span class="arrow">&rsaquo;</span></a>
+      <a href="https://www.facebook.com/share/p/1FLVeT99cC/" target="_blank" rel="noopener">Food &amp; Drinks Menu</a>
+      <a href="https://www.facebook.com/TGHWSyston/" target="_blank" rel="noopener">Follow Us on Facebook</a>
+      <a href="https://www.google.com/search?q=The+Gate+Hangs+Well+Syston+reviews" target="_blank" rel="noopener">Leave a Google Review</a>
     </div>
   </div>
 
   <script>
     const isAndroid = /Android/i.test(navigator.userAgent);
     if (isAndroid) {
-      document.getElementById("ios-btn").classList.add("hidden");
+      document.getElementById("ios-actions").classList.add("hidden");
       document.getElementById("ios-note").classList.add("hidden");
-      document.getElementById("android-btn").classList.remove("hidden");
+      document.getElementById("android-actions").classList.remove("hidden");
       document.getElementById("android-note").classList.remove("hidden");
     }
 
-    function copyPassword() {
+    function copyPassword(btn) {
       const password = document.getElementById("wifi-pass").innerText;
       navigator.clipboard.writeText(password).then(() => {
-        const btn = document.getElementById("copy-btn");
+        const original = btn.innerText;
         btn.innerText = "Password Copied!";
-        setTimeout(() => { btn.innerText = "Copy Wi-Fi Password"; }, 2500);
+        setTimeout(() => { btn.innerText = original; }, 2500);
       });
     }
 
-    function connectAndroid() {
+    function connectAndroid(btn) {
       const password = document.getElementById("wifi-pass").innerText;
       navigator.clipboard.writeText(password).catch(() => {});
-      const btn = document.getElementById("android-btn");
       btn.innerText = "Password Copied! Opening Wi-Fi...";
       setTimeout(() => {
         window.location.href = "intent:#Intent;action=android.settings.WIFI_SETTINGS;end";
-      }, 450);
+        btn.innerText = "Copy Password & Open Wi-Fi";
+      }, 600);
     }
   </script>
 </body>
