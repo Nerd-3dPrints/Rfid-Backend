@@ -29,10 +29,15 @@
     .logo {
       max-width: 190px;
       height: auto;
-      margin: 0 auto 10px auto;
+      margin: 0 auto 10px;
       display: block;
     }
-    h1 { font-size: 1.45rem; margin-bottom: 6px; color: #ffffff; }
+    .fallback-title {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+      display: none;
+    }
     .subtitle { font-size: 0.92rem; color: #a1a1aa; margin-bottom: 22px; }
     .btn {
       display: block;
@@ -67,22 +72,24 @@
       border: 1px solid #2e323b;
       border-radius: 12px;
       padding: 14px;
-      margin-top: 14px;
+      margin-top: 8px;
       text-align: left;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #d4d4d8;
-      line-height: 1.5;
+      line-height: 1.45;
     }
-    .ios-steps-title {
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 6px;
+    .ios-steps-header {
       display: flex;
       align-items: center;
       gap: 6px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
     }
-    .ios-steps ol { padding-left: 18px; }
+    .ios-steps ol { padding-left: 18px; color: #a1a1aa; }
     .ios-steps li { margin-bottom: 4px; }
+    .ios-steps li:last-child { margin-bottom: 0; }
+    .ios-steps strong { color: #f4f4f5; }
     .links {
       margin-top: 20px;
       padding-top: 16px;
@@ -95,40 +102,39 @@
       justify-content: space-between;
       color: #f4f4f5;
       text-decoration: none;
-      padding: 12px 10px;
-      font-size: 0.95rem;
+      padding: 11px 10px;
+      font-size: 0.93rem;
       border-radius: 10px;
-      transition: background 0.2s;
+      border-bottom: 1px solid #262a31;
+      transition: background 0.15s;
     }
+    .link-item:last-child { border-bottom: none; }
     .link-item:hover { background: #2b3038; }
     .link-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .link-icon {
+    .icon-box {
       width: 24px;
+      min-width: 24px;
       height: 24px;
-      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .chevron { color: #71717a; font-size: 1.1rem; }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="card">
-    <img src="logo.png" alt="The Gate Hangs Well Syston" class="logo" onerror="this.style.display='none'; document.getElementById('fallback-title').classList.remove('hidden');">
-    <h1 id="fallback-title" class="hidden">The Gate Hangs Well</h1>
+    <img src="logo.png" alt="The Gate Hangs Well Syston" class="logo" onerror="this.style.display='none'; document.getElementById('fallback-title').style.display='block';">
+    <h1 id="fallback-title" class="fallback-title">The Gate Hangs Well</h1>
     <p class="subtitle">Free Guest Wi-Fi &amp; Table Links</p>
 
-    <!-- iPhone / iPad Primary Action -->
+    <!-- Primary button: iOS downloads profile; Android copies password & opens Wi-Fi settings -->
     <a href="join.mobileconfig" id="ios-btn" class="btn btn-primary">Connect iPhone / iPad</a>
-
-    <!-- Android Primary Action -->
-    <button id="android-btn" class="btn btn-primary hidden" onclick="androidConnect()">Copy Password &amp; Open Wi-Fi</button>
+    <button id="android-btn" class="btn btn-primary" style="display:none;" onclick="connectAndroid()">Copy Password &amp; Open Wi-Fi</button>
 
     <div class="credentials">
       <div class="cred-row">
@@ -141,24 +147,32 @@
       </div>
     </div>
 
-    <!-- Universal Copy Fallback -->
     <button class="btn btn-secondary" id="copy-btn" onclick="copyPassword()">Copy Wi-Fi Password</button>
 
-    <!-- Step-by-Step iOS Instructions -->
+    <!-- iPhone profile install instructions (hidden on Android) -->
     <div id="ios-instructions" class="ios-steps">
-      <div class="ios-steps-title">How to install:</div>
+      <div class="ios-steps-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          <polyline points="16 6 12 2 8 6"/>
+          <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+        <span>How to install on iPhone:</span>
+      </div>
       <ol>
         <li>Tap <strong>Connect iPhone / iPad</strong> above and tap <strong>Allow</strong>.</li>
-        <li>Open your iPhone <strong>Settings</strong> app and tap <strong>Profile Downloaded</strong> near the top (or go to <em>General &rarr; VPN &amp; Device Management</em>).</li>
-        <li>Tap <strong>Install</strong> in the top-right corner to join automatically.</li>
+        <li>Open your iPhone <strong>Settings</strong> app.</li>
+        <li>Tap <strong>Profile Downloaded</strong> near the top (or go to <strong>General &rarr; VPN &amp; Device Management</strong>).</li>
+        <li>Tap <strong>Install</strong> in the top-right corner and enter your passcode.</li>
       </ol>
     </div>
 
-    <!-- Establishment Links with Icons -->
+    <!-- Pub Links with Inline SVG Icons -->
     <div class="links">
+      <!-- Food & Drinks Menu -->
       <a href="https://www.facebook.com/share/p/1FLVeT99cC/" target="_blank" rel="noopener" class="link-item">
-        <span class="link-left">
-          <span class="link-icon">
+        <div class="link-left">
+          <span class="icon-box">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
               <path d="M7 2v20"/>
@@ -166,27 +180,53 @@
             </svg>
           </span>
           <span>Food &amp; Drinks Menu</span>
-        </span>
+        </div>
         <span class="chevron">&rsaquo;</span>
       </a>
 
+      <!-- Facebook -->
       <a href="https://www.facebook.com/TGHWSyston/" target="_blank" rel="noopener" class="link-item">
-        <span class="link-left">
-          <span class="link-icon">
+        <div class="link-left">
+          <span class="icon-box">
             <svg width="22" height="22" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="11" fill="#1877F2"/>
-              <path d="M15.12 12.6l.44-2.88h-2.76V7.85c0-.79.39-1.56 1.63-1.56h1.26V3.84S14.55 3.64 13.45 3.64c-2.29 0-3.79 1.39-3.79 3.9v2.18H7.12v2.88h2.54v6.96h3.14V12.6h2.32z" fill="#ffffff"/>
+              <path d="M15.12 12.68l.42-2.73h-2.62V8.18c0-.75.37-1.48 1.54-1.48h1.19V4.38S14.57 4.2 13.54 4.2c-2.16 0-3.57 1.31-3.57 3.68v2.07H7.57v2.73h2.4v6.6h2.95v-6.6h2.2z" fill="#ffffff"/>
             </svg>
           </span>
           <span>Follow Us on Facebook</span>
-        </span>
+        </div>
         <span class="chevron">&rsaquo;</span>
       </a>
 
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/thegatehangswell_syston/" target="_blank" rel="noopener" class="link-item">
+        <div class="link-left">
+          <span class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <defs>
+                <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f09433"/>
+                  <stop offset="25%" stop-color="#e6683c"/>
+                  <stop offset="50%" stop-color="#dc2743"/>
+                  <stop offset="75%" stop-color="#cc2366"/>
+                  <stop offset="100%" stop-color="#bc1888"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig-grad)"/>
+              <circle cx="12" cy="12" r="4.2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="#ffffff"/>
+            </svg>
+          </span>
+          <span>Follow Us on Instagram</span>
+        </div>
+        <span class="chevron">&rsaquo;</span>
+      </a>
+
+      <!-- Google Review -->
       <a href="https://www.google.com/search?q=The+Gate+Hangs+Well+Syston+reviews" target="_blank" rel="noopener" class="link-item">
-        <span class="link-left">
-          <span class="link-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24">
+        <div class="link-left">
+          <span class="icon-box">
+            <svg width="21" height="21" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
               <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
               <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
@@ -194,21 +234,37 @@
             </svg>
           </span>
           <span>Leave a Google Review</span>
-        </span>
+        </div>
+        <span class="chevron">&rsaquo;</span>
+      </a>
+
+      <!-- Tripadvisor -->
+      <a href="https://www.tripadvisor.co.uk/Restaurant_Review-g186334-d943068-Reviews-The_Gate_Hangs_Well-Leicester_Leicestershire_England.html" target="_blank" rel="noopener" class="link-item">
+        <div class="link-left">
+          <span class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="11" fill="#34E0A1"/>
+              <circle cx="8.2" cy="12.5" r="3.2" fill="#ffffff" stroke="#141619" stroke-width="1.3"/>
+              <circle cx="15.8" cy="12.5" r="3.2" fill="#ffffff" stroke="#141619" stroke-width="1.3"/>
+              <circle cx="8.2" cy="12.5" r="1.3" fill="#141619"/>
+              <circle cx="15.8" cy="12.5" r="1.3" fill="#141619"/>
+              <path d="M5.5 9.2C7.5 8 10 7.6 12 7.6s4.5.4 6.5 1.6" fill="none" stroke="#141619" stroke-width="1.4" stroke-linecap="round"/>
+              <polygon points="12,13.5 10.6,15.6 13.4,15.6" fill="#141619"/>
+            </svg>
+          </span>
+          <span>Review on Tripadvisor</span>
+        </div>
         <span class="chevron">&rsaquo;</span>
       </a>
     </div>
   </div>
 
   <script>
-    const ua = navigator.userAgent || navigator.vendor || window.opera;
-    const isAndroid = /android/i.test(ua);
-    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-
+    const isAndroid = /Android/i.test(navigator.userAgent);
     if (isAndroid) {
-      document.getElementById("ios-btn").classList.add("hidden");
-      document.getElementById("ios-instructions").classList.add("hidden");
-      document.getElementById("android-btn").classList.remove("hidden");
+      document.getElementById("ios-btn").style.display = "none";
+      document.getElementById("ios-instructions").style.display = "none";
+      document.getElementById("android-btn").style.display = "block";
     }
 
     function copyPassword() {
@@ -220,7 +276,7 @@
       });
     }
 
-    function androidConnect() {
+    function connectAndroid() {
       const password = document.getElementById("wifi-pass").innerText;
       navigator.clipboard.writeText(password).catch(() => {});
       const btn = document.getElementById("android-btn");
